@@ -1,0 +1,174 @@
+/* ── HERO BANNER ─────────────────────────────────────── */
+.hero-banner {
+  position: relative;
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #0f172a 100%);
+  border-radius: 0;
+  margin-bottom: 24px;
+  overflow: hidden;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  padding: 40px 48px;
+  gap: 24px;
+  box-shadow: 0 12px 48px rgba(99,102,241,0.35);
+  width: 100vw;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.9);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.3px;
+}
+
+.hero-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: white;
+  line-height: 1.15;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+.hero-accent {
+  background: linear-gradient(90deg, #a5b4fc, #67e8f9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.65);
+  max-width: 340px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.hero-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-pill {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.85);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 20px;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s;
+}
+.hero-pill:hover { background: rgba(255,255,255,0.2); }
+
+/* ── VISUAL SIDE ─────────────────────────────────────── */
+.hero-visual {
+  position: relative;
+  z-index: 2;
+  width: 160px;
+  height: 160px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stethoscope-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pulse-line {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: drawLine 2.5s ease forwards infinite;
+}
+@keyframes drawLine {
+  0%   { stroke-dashoffset: 400; opacity: 1; }
+  70%  { stroke-dashoffset: 0;   opacity: 1; }
+  90%  { stroke-dashoffset: 0;   opacity: 0.3; }
+  100% { stroke-dashoffset: 400; opacity: 0; }
+}
+
+.pulse-dot {
+  animation: pulseDot 2.5s ease infinite;
+}
+@keyframes pulseDot {
+  0%,100% { r: 4; opacity: 0.8; }
+  50%      { r: 8; opacity: 1; }
+}
+
+.rotating-ring {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  animation: spinRing 12s linear infinite;
+}
+@keyframes spinRing {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.ring-symbol {
+  position: absolute;
+  font-size: 22px;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 0;
+  transform: rotate(calc(var(--i) * (360deg / var(--total)))) translateY(-58px) translateX(-11px);
+  animation: counterSpin 12s linear infinite;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+}
+@keyframes counterSpin {
+  from { transform: rotate(calc(var(--i) * (360deg / var(--total)))) translateY(-58px) translateX(-11px) rotate(0deg); }
+  to   { transform: rotate(calc(var(--i) * (360deg / var(--total)))) translateY(-58px) translateX(-11px) rotate(-360deg); }
+}
+
+/* ── PAGE BACKGROUND ─────────────────────────────────── */
+.app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(99,102,241,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(139,92,246,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(6,182,212,0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 600px) {
+  .hero-banner { flex-direction: column; padding: 28px 20px; min-height: auto; }
+  .hero-title  { font-size: 1.5rem; }
+  .hero-visual { width: 120px; height: 120px; }
+}

@@ -1,0 +1,88 @@
+/* ── WORD ART NAME ────────────────────────────────────── */
+.wordart-wrap {
+  padding: 28px 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.wordart-greeting {
+  font-size: 1rem;
+  color: #4f46e5;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+/* Big animated name */
+.wordart-name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  line-height: 1;
+  margin: 4px 0 2px;
+}
+
+.wordart-letter {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 900;
+  color: var(--color);
+  display: inline-block;
+  text-shadow:
+    3px 3px 0px rgba(0,0,0,0.25),
+    0 0 30px var(--color),
+    0 0 60px rgba(255,255,255,0.1);
+  animation:
+    letterDrop 0.6s cubic-bezier(0.34,1.56,0.64,1) both,
+    letterGlow 3s ease-in-out infinite alternate;
+  animation-delay: var(--delay), calc(var(--delay) + 0.6s);
+  letter-spacing: -2px;
+  font-style: italic;
+  transform-origin: bottom center;
+  -webkit-text-stroke: 1px rgba(0,0,0,0.08);
+}
+
+@keyframes letterDrop {
+  from { opacity: 0; transform: translateY(-40px) rotate(-8deg) scale(0.6); }
+  to   { opacity: 1; transform: translateY(0)     rotate(0deg)  scale(1);   }
+}
+
+@keyframes letterGlow {
+  from { text-shadow: 3px 3px 0 rgba(0,0,0,0.2), 0 0 20px var(--color); }
+  to   { text-shadow: 3px 3px 0 rgba(0,0,0,0.2), 0 0 40px var(--color), 0 0 80px var(--color); }
+}
+
+.wordart-lastname {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+  color: #1e293b;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin: 0;
+  padding-left: 4px;
+  animation: fadeSlideUp 0.8s 0.5s both;
+  -webkit-text-stroke: 1px #6366f1;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.wordart-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 16px;
+  border-radius: 20px;
+  margin-top: 6px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: fadeSlideUp 0.8s 0.7s both;
+  box-shadow: 0 4px 14px rgba(99,102,241,0.35);
+}
